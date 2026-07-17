@@ -19,7 +19,7 @@ solana-transaction-status = "2.1"
 # --- Yellowstone Geyser gRPC (Helius LaserStream / Triton / any Geyser provider) ---
 yellowstone-grpc-client = "4"
 yellowstone-grpc-proto = "4"
-tonic = { version = "0.12", features = ["tls", "tls-roots"] }
+tonic = { version = "0.12", features = ["tls", "tls-roots", "tls-webpki-roots"] }
 
 # --- Serialization / encoding ---
 serde = { version = "1", features = ["derive"] }

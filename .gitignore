@@ -11,3 +11,7 @@
 .vscode/
 *.swp
 .DS_Store
+
+# Windows release package (binary is shipped separately)
+/dist-windows
+/.cargo

@@ -105,8 +105,11 @@ async fn stream_once(
         .connect_timeout(Duration::from_secs(10))
         .timeout(Duration::from_secs(30));
     if cfg.grpc_endpoint.starts_with("https://") {
+        // Bundled Mozilla roots (compiled into the binary) so TLS to the gRPC
+        // endpoint works on any host regardless of its OS trust-store state —
+        // important for a portable Windows/VPS binary.
         builder = builder
-            .tls_config(ClientTlsConfig::new().with_native_roots())
+            .tls_config(ClientTlsConfig::new().with_webpki_roots())
             .context("tls config")?;
     }
     let mut client = builder.connect().await.context("geyser connect")?;
