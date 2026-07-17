@@ -1,0 +1,13 @@
+# Rust build artifacts
+/target
+
+# Secrets — never commit your private key
+.env
+.env.local
+.env.production
+
+# Editor noise
+.idea/
+.vscode/
+*.swp
+.DS_Store
